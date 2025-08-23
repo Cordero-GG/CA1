@@ -24,6 +24,5 @@ int main() {
     }
     delete[] arrHeap;
 
-
     return 0;
 }
