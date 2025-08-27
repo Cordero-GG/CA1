@@ -1,19 +1,24 @@
 #include <iostream>
 using namespace std;
 
-int sumarPunteros (int* ptr1, int* ptr2) {
-    return *ptr1 + *ptr2;
+int SumaPunteros(int *PunteroA, int *PunteroB)
+{
+    int Resultado = *PunteroA + *PunteroB;
+    cout << "El resultado es:" <<Resultado << endl;
+    return Resultado;
 }
-
-int main() {
-    int num1 = 5;
-    int num2 = 10;
-
-    int* ptr1 = &num1;
-    int* ptr2 = &num2;
-
-    cout << "El resultado es: " << sumarPunteros(ptr1, ptr2);
-
-    return 0;
+ int main()
+{
+    int valorA;
+    int *PunteroA;
+    int *PunteroB;
+    int valorB;
+    cout << "Ingrese el valor de A: ";
+    cin >> valorA;
+    PunteroA = &valorA;
+    PunteroB = &valorB;
+    cout << "Ingrese el valor de B: ";
+    cin >> valorB;
+    int ecuacion = SumaPunteros(PunteroA, PunteroB);
 }
 

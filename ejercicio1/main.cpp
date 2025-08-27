@@ -1,22 +1,23 @@
 #include <iostream>
-int main() {
-    std::cout << "=== EJERCICIO 1: PUNTEROS  ===" << std::endl;
-    // Stack: variable normal
-    int numero = 10;
-    std::cout << "Stack - numero: " << numero << std::endl;
-    // Puntero a stack
-    int* ptrStack = &numero;
-    std::cout << "Puntero a stack - *ptrStack: " << *ptrStack << std::endl;
-    // Heap: memoria dinámica
-    int* ptrHeap = new int(20);
-    std::cout << "Heap - *ptrHeap: " << *ptrHeap << std::endl;
-    // Modificar valores
-    *ptrStack = 30;
-    *ptrHeap = 40;
-    std::cout << "Después de modificar:" << std::endl;
-    std::cout << "Stack - numero: " << numero << std::endl;
-    std::cout << "Heap - *ptrHeap: " << *ptrHeap << std::endl;
-    // Liberar memoria
-    delete ptrHeap;
-    return 0;
+#include <list>
+using namespace std;
+
+int main()
+{
+    //Ejemplo de puntero en Stack
+    int edad = 20;
+    int *PunteroEdad = &edad;
+    cout<< "La dirección del puntero edad es: " << PunteroEdad << endl;
+    cout <<"El valor del puntero edad es:" << *PunteroEdad << endl;
+
+
+    //Ejemplo de punteor en Heap
+    int *PunteroHeap;
+    PunteroHeap = new int(100);
+
+    cout<<"La dirección de memoria del puntero en Heap es:" << PunteroHeap << endl;
+    cout<< "El valor del puntero en Heao es de:" << *PunteroHeap << endl;
+
+    delete PunteroHeap;
+
 }

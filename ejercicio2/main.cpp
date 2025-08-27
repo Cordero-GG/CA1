@@ -1,19 +1,44 @@
 #include <iostream>
+using namespace std;
+
 int main() {
-    std::cout << "EJERCICIO 2: SHALLOW COPY" << std::endl;
-    // Se crea un array en heap
-    int* original = new int[3]{1, 2, 3};
-    // Shallow copy
-    int* copia = original;
-    std::cout << "Original: " << original[0] << ", " << original[1] << ", " << original[2] << std::endl;
-    std::cout << "Copia: " << copia[0] << ", " << copia[1] << ", " << copia[2] << std::endl;
-    // Modificación por medio de copia
-    copia[1] = 999;
-    std::cout << "Después de modificar copia[1] = 999:" << std::endl;
-    std::cout << "Original: " << original[0] << ", " << original[1] << ", " << original[2] << std::endl;
-    std::cout << "Copia: " << copia[0] << ", " << copia[1] << ", " << copia[2] << std::endl;
-    std::cout << "Misma dirección de memoria: " << original << " == " << copia << std::endl;
-    // Liberar memoria
-    delete[] original;
+    int numero = 25;
+
+    // Shallow copy: dos punteros apuntando a la MISMA dirección
+    int *puntero1 = &numero;
+    int *puntero2 = puntero1;  // ¡Shallow copy! Ambos apuntan al mismo lugar
+
+    cout << "=== VALORES INICIALES ===" << endl;
+    cout << "El valor de numero es: " << numero << endl;
+    cout << "-----------------------------" << endl;
+    cout << "Puntero1 apunta a: " << puntero1 << endl;  // Dirección a la que apunta
+    cout << "Direccion de memoria de puntero1: " << &puntero1 << endl; // Dirección del puntero mismo
+    cout << "Valor al que apunta puntero1: " << *puntero1 << endl;
+    cout << "-----------------------------" << endl;
+    cout << "Puntero2 apunta a: " << puntero2 << endl;  // Dirección a la que apunta
+    cout << "Direccion de memoria de puntero2: " << &puntero2 << endl; // Dirección del puntero mismo
+    cout << "Valor al que apunta puntero2: " << *puntero2 << endl;
+
+    // === DEMOSTRACIÓN DE SHALLOW COPY ===
+    cout << "\n=== MODIFICANDO A TRAVÉS DE PUNTERO1 ===" << endl;
+    *puntero1 = 100;  // Modifico el valor apuntado
+
+    cout << "Ahora numero vale: " << numero << endl;
+    cout << "*puntero1 vale: " << *puntero1 << endl;
+    cout << "*puntero2 vale: " << *puntero2 << endl;  // ¡Se modificó también!
+
+    cout << "\n=== MODIFICANDO A TRAVÉS DE PUNTERO2 ===" << endl;
+    *puntero2 = 200;  // Modifico el valor apuntado
+
+    cout << "Ahora numero vale: " << numero << endl;
+    cout << "*puntero1 vale: " << *puntero1 << endl;  // ¡Se modificó también!
+    cout << "*puntero2 vale: " << *puntero2 << endl;
+
+    // === DEMOSTRACIÓN DE QUE APUNTAN AL MISMO LUGAR ===
+    cout << "\n=== VERIFICACIÓN DE SHALLOW COPY ===" << endl;
+    cout << "puntero1 apunta a: " << puntero1 << endl;
+    cout << "puntero2 apunta a: " << puntero2 << endl;
+    cout << "¿Apuntan al mismo lugar? " << (puntero1 == puntero2 ? "SÍ" : "NO") << endl;
+
     return 0;
 }
